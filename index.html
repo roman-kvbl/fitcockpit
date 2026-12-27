@@ -26,14 +26,14 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 84px;
+      padding-bottom: 86px;
       line-height: 1.4;
     }
     header {
       position: sticky;
       top: 0;
       z-index: 10;
-      background: rgba(15, 23, 42, 0.92);
+      background: rgba(15, 23, 42, 0.94);
       backdrop-filter: blur(10px);
       padding: 14px 16px;
       border-bottom: 1px solid var(--border);
@@ -62,7 +62,7 @@
       margin-bottom: 12px;
     }
     .card-title {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--muted);
@@ -71,6 +71,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
@@ -105,7 +106,6 @@
     }
     .fill-blue { background: var(--accent); }
     .fill-green { background: var(--green); }
-    .fill-amber { background: var(--amber); }
 
     input, select, textarea {
       width: 100%;
@@ -134,17 +134,74 @@
     .btn-secondary { background: var(--card-light); color: var(--text); border: 1px solid var(--border); }
     .btn-danger { background: rgba(239, 68, 68, 0.15); color: #fca5a5; padding: 6px 10px; font-size: 0.8rem; }
 
-    .preset-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .preset-btn {
-      background: var(--card-light);
-      color: var(--text);
-      border: 1px solid var(--border);
-      text-align: left;
-      padding: 10px;
-      border-radius: 10px;
+    /* Week switcher */
+    .week-bar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
     }
-    .preset-btn .p-name { font-size: 0.85rem; font-weight: 600; display: block; }
-    .preset-btn .p-meta { font-size: 0.72rem; color: var(--accent); margin-top: 3px; display: block; }
+    .week-btn {
+      flex: 1;
+      padding: 6px 4px;
+      font-size: 0.78rem;
+      background: #0f172a;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .week-btn.active {
+      background: rgba(56, 189, 248, 0.18);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Preset cards with info button */
+    .preset-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .preset-card {
+      position: relative;
+      background: var(--card-light);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    .preset-main {
+      background: transparent;
+      color: var(--text);
+      text-align: left;
+      padding: 10px 32px 10px 10px;
+      width: 100%;
+      border-radius: 0;
+    }
+    .preset-main .p-tag {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 2px;
+    }
+    .preset-main .p-name { font-size: 0.84rem; font-weight: 600; display: block; line-height: 1.25; }
+    .preset-main .p-meta { font-size: 0.72rem; color: var(--accent); margin-top: 4px; display: block; }
+
+    .info-btn {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 24px;
+      height: 24px;
+      padding: 0;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
 
     .meal-item {
       display: flex;
@@ -177,8 +234,28 @@
       flex-shrink: 0;
     }
     .ex-details { flex: 1; }
-    .ex-name { font-weight: 600; font-size: 0.93rem; }
+    .ex-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .ex-name { font-weight: 600; font-size: 0.92rem; }
     .ex-sets { font-size: 0.78rem; color: var(--muted); }
+    .ex-info-btn {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      padding: 0;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
     .ex-note {
       margin-top: 6px;
       padding: 6px 8px;
@@ -217,6 +294,81 @@
       border-bottom: 1px solid var(--border);
     }
     .history-row:last-child { border-bottom: none; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+      padding: 12px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 560px;
+      max-height: 82vh;
+      overflow-y: auto;
+      padding: 18px 16px 20px;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .modal-head h2 { font-size: 1.05rem; line-height: 1.3; }
+    .modal-close {
+      background: var(--card-light);
+      color: var(--text);
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .modal-meta {
+      font-size: 0.8rem;
+      color: var(--accent);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+    .modal-section-title {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin: 12px 0 6px;
+      font-weight: 700;
+    }
+    .modal-list {
+      padding-left: 18px;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+    .modal-list li { margin-bottom: 5px; }
+    .modal-text { font-size: 0.88rem; color: var(--text); }
+    .yt-link {
+      display: inline-block;
+      margin-top: 14px;
+      width: 100%;
+      text-align: center;
+      background: #ef4444;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
 
     nav.bottom-nav {
       position: fixed;
@@ -259,7 +411,7 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s;
-      z-index: 30;
+      z-index: 60;
     }
     .toast.show { opacity: 1; }
   </style>
@@ -318,7 +470,7 @@
       <div class="card-title"><span>Basis & Ziel-Fokus</span></div>
       <div class="grid-2">
         <div class="kpi">
-          <div class="label">Startgewicht</div>
+          <div class="label">Aktuelles Gewicht</div>
           <div class="value" id="kpiWeight">115.0 kg</div>
           <div class="sub">Ziel: 95.0 kg (-20 kg)</div>
         </div>
@@ -349,33 +501,20 @@
   <!-- TAB 2: ESSEN -->
   <section id="tab-food" class="tab-view">
     <div class="card">
-      <div class="card-title"><span>1-Klick Presets (Alltag)</span></div>
-      <div class="preset-grid">
-        <button class="preset-btn" onclick="addMeal('Beton-Müsli (Skyr & Samen)', 520, 38)">
-          <span class="p-name">Beton-Müsli</span>
-          <span class="p-meta">520 kcal · 38 g P</span>
-        </button>
-        <button class="preset-btn" onclick="addMeal('Mensa: Teller-Regel', 680, 42)">
-          <span class="p-name">Mensa (Teller-Regel)</span>
-          <span class="p-meta">680 kcal · 42 g P</span>
-        </button>
-        <button class="preset-btn" onclick="addMeal('Airfryer: Poulet & Gemüse', 580, 55)">
-          <span class="p-name">Airfryer Poulet-Blech</span>
-          <span class="p-meta">580 kcal · 55 g P</span>
-        </button>
-        <button class="preset-btn" onclick="addMeal('MeinHans: Pulled Chicken', 540, 58)">
-          <span class="p-name">MeinHans Pulled Chicken</span>
-          <span class="p-meta">540 kcal · 58 g P</span>
-        </button>
-        <button class="preset-btn" onclick="addMeal('MeinHans: High-Protein Chili', 610, 48)">
-          <span class="p-name">MeinHans Chili + Skyr</span>
-          <span class="p-meta">610 kcal · 48 g P</span>
-        </button>
-        <button class="preset-btn" onclick="addMeal('Protein-Puffer (Skyr / Shake)', 180, 30)">
-          <span class="p-name">Skyr / Protein-Puffer</span>
-          <span class="p-meta">180 kcal · 30 g P</span>
-        </button>
+      <div class="card-title">
+        <span>Alltags-Standards</span>
+        <span style="font-size:0.72rem;color:var(--accent)">ⓘ = Rezept/Infos</span>
       </div>
+      <div class="preset-grid" id="standardPresets"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>Wochen-Rotation (Airfryer & MeinHans)</span>
+        <span id="activeWeekLabel" style="color:var(--accent)"></span>
+      </div>
+      <div class="week-bar" id="weekBar"></div>
+      <div class="preset-grid" id="weeklyPresets"></div>
     </div>
 
     <div class="card">
@@ -424,7 +563,7 @@
     <div class="card">
       <div class="card-title">
         <span id="planTitle">Einheit A: Maschinen- & EGYM-Fokus</span>
-        <span>RIR 2</span>
+        <span>ⓘ = Demo</span>
       </div>
       <div id="exerciseList"></div>
       <button class="btn-green" style="margin-top:12px" onclick="finishWorkout()">Training als erledigt loggen</button>
@@ -466,35 +605,502 @@
   </button>
 </nav>
 
+<!-- INFO MODAL (Rezepte & Übungs-Demos) -->
+<div id="infoModal" class="modal-backdrop" onclick="closeModal(event)">
+  <div class="modal-sheet" onclick="event.stopPropagation()">
+    <div class="modal-head">
+      <h2 id="modalTitle">Titel</h2>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div id="modalMeta" class="modal-meta"></div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
 <div id="toast" class="toast">Gespeichert</div>
 
 <script>
   const GOALS = { kcal: 2300, prot: 180, steps: 7500, sleep: 7.0, targetWeight: 95.0 };
 
+  const STANDARD_RECIPES = [
+    {
+      id: "std_muesli",
+      tag: "Frühstück",
+      name: "Beton-Müsli",
+      kcal: 520,
+      prot: 38,
+      portions: "1 Portion",
+      ingredients: [
+        "250 g Skyr natur",
+        "100 ml Hafermilch",
+        "1 EL Flohsamenschalen, 1 EL Chia, 1 EL Leinsamen, 1 EL Hanfsamen",
+        "2 EL Haferkleie",
+        "1 kleine Banane"
+      ],
+      prep: "Alles gut verrühren und 5–10 Min. quellen lassen. Liefert viel Protein und hält bis Mittag satt."
+    },
+    {
+      id: "std_mensa",
+      tag: "Mo / Di / Fr",
+      name: "Mensa (Teller-Regel)",
+      kcal: 680,
+      prot: 42,
+      portions: "1 Teller",
+      ingredients: [
+        "½ Teller Gemüse oder Salat (Dressing sparsam)",
+        "Grosse Portion Fleisch, Fisch, Ei oder Tofu/Vegi-Protein",
+        "¼ Teller Sättigungsbeilage (Reis, Kartoffeln, Pasta)"
+      ],
+      prep: "Rahmsaucen sparsam nehmen. Falls die Protein-Portion klein ausfällt, am Nachmittag mit Skyr oder Shake puffern."
+    },
+    {
+      id: "std_puffer",
+      tag: "Snack / Puffer",
+      name: "Skyr / Protein-Puffer",
+      kcal: 180,
+      prot: 30,
+      portions: "1 Portion",
+      ingredients: [
+        "250 g Skyr natur (oder 1 Becher High-Protein-Pudding / 30 g Whey in Wasser)"
+      ],
+      prep: "Ideal an Mensa-Tagen, um abends locker auf 170–190 g Protein zu kommen."
+    },
+    {
+      id: "std_restau",
+      tag: "Do / Auswärts",
+      name: "Restaurant: Grill + Salat",
+      kcal: 650,
+      prot: 50,
+      portions: "1 Portion",
+      ingredients: [
+        "200 g Steak, Pouletbrust oder Fisch vom Grill",
+        "Grosser gemischter Salat oder Grillgemüse",
+        "Salzkartoffeln oder kleine Portion Reis (Kräuterbutter/Sauce separat)"
+      ],
+      prep: "Flüssige Kalorien (Bier, Wein, Süssgetränke) einfach separat über «Eigene Mahlzeit» erfassen."
+    }
+  ];
+
+  // 4-Wochen-Rotation (automatisch nach Kalenderwoche)
+  const WEEKLY_RECIPES = {
+    1: [
+      {
+        id: "w1_r1",
+        tag: "Airfryer · 18 Min.",
+        name: "Airfryer Poulet-Blech",
+        kcal: 580,
+        prot: 55,
+        portions: "1 Portion",
+        ingredients: [
+          "220 g Pouletbrust (gewürfelt)",
+          "200 g Kartoffeln (Spalten/Würfel)",
+          "250 g Gemüse (Brokkoli, Zucchetti, Peperoni)",
+          "1 TL Olivenöl, Paprika edelsüss, Knoblauch, Salz, Pfeffer"
+        ],
+        prep: "Alles in einer Schüssel mit Öl und Gewürzen mischen. Im Airfryer bei 190 °C für 15–18 Min. garen (nach der Hälfte schütteln). Optional 2 EL Magerquark-Dip."
+      },
+      {
+        id: "w1_r2",
+        tag: "MeinHans · 6 Min.",
+        name: "MeinHans Quorn-Chili + Skyr",
+        kcal: 530,
+        prot: 45,
+        portions: "3 Portionen (Werte pro Portion)",
+        ingredients: [
+          "500 g Quorn-Gehacktes (Vegi)",
+          "1 Dose Kidneybohnen (240 g abgetropft) + 1 kleine Dose Mais (140 g)",
+          "1 Dose gehackte Tomaten (400 g) + 150 ml Gemüsebouillon",
+          "1 Zwiebel, 1 Peperoni, Chili, Kreuzkümmel, Oregano",
+          "Zum Servieren: 2 EL Skyr pro Portion"
+        ],
+        prep: "Zwiebel & Peperoni kurz auf «Anbraten» anschwitzen. Quorn, Bohnen, Mais, Tomaten, Bouillon & Gewürze dazu. Deckel zu: Dampfdruck Stufe 2 für 5–6 Min. (nicht länger, sonst wird Quorn zu weich). Mit Skyr toppen."
+      },
+      {
+        id: "w1_r3",
+        tag: "MeinHans · 12 Min.",
+        name: "MeinHans Pulled Chicken",
+        kcal: 540,
+        prot: 58,
+        portions: "3 Portionen (Werte inkl. Wrap/Reis)",
+        ingredients: [
+          "750 g Pouletbrust",
+          "400 g Passata + 100 ml Bouillon",
+          "1 Zwiebel, 2 Knoblauchzehen, 1 EL Rauchpaprika, 1 TL Kreuzkümmel",
+          "Beilage pro Portion: 1 Vollkorn-Wrap oder 150 g gekochter Reis + Salat"
+        ],
+        prep: "Alles in den MeinHans, Deckel zu: Dampfdruck Stufe 2 für 12 Min., 5 Min. natürlich ruhen lassen, abdampfen und mit zwei Gabeln zerzupfen. Hält 3 Tage im Kühlschrank."
+      },
+      {
+        id: "w1_r4",
+        tag: "Airfryer · 14 Min.",
+        name: "Airfryer Lachs & Brokkoli",
+        kcal: 610,
+        prot: 46,
+        portions: "1 Portion",
+        ingredients: [
+          "200 g Lachsfilet",
+          "300 g Brokkoli-Röschen",
+          "150 g gekochter Reis oder Süsskartoffelwürfel",
+          "Zitronensaft, 1 TL Sojasauce, Pfeffer"
+        ],
+        prep: "Brokkoli mit etwas Wasser/Sojasauce und Lachs nebeneinander in den Korb legen. Bei 185 °C für 12–14 Min. garen."
+      }
+    ],
+    2: [
+      {
+        id: "w2_r1",
+        tag: "Airfryer · 15 Min.",
+        name: "Airfryer Schweinsfilet-Medaillons",
+        kcal: 540,
+        prot: 54,
+        portions: "1 Portion",
+        ingredients: [
+          "220 g mageres Schweinsfilet (in 2 cm Medaillons)",
+          "250 g grüne Bohnen oder Spargeln + 200 g Kartoffelwürfel",
+          "1 TL Olivenöl, Rosmarin, Knoblauch, Salz, Pfeffer"
+        ],
+        prep: "Kartoffeln 8 Min. bei 190 °C vorstarten, dann Medaillons & Gemüse dazu und weitere 10–12 Min. bei 190 °C garen."
+      },
+      {
+        id: "w2_r2",
+        tag: "MeinHans · 10 Min.",
+        name: "MeinHans Linsen-Dal + Poulet",
+        kcal: 570,
+        prot: 52,
+        portions: "3 Portionen (Werte pro Portion)",
+        ingredients: [
+          "250 g rote Linsen (gewaschen) + 450 g Pouletwürfel",
+          "1 Dose gehackte Tomaten + 500 ml Gemüsebouillon",
+          "1 Zwiebel, Ingwer, Knoblauch, 2 TL Currypulver, Kurkuma",
+          "Zum Servieren: 2 EL Skyr oder Hüttenkäse"
+        ],
+        prep: "Alles in den MeinHans geben, gut umrühren. Dampfdruck Stufe 2 für 10 Min., kurz ruhen lassen, abdampfen und mit Skyr servieren."
+      },
+      {
+        id: "w2_r3",
+        tag: "Airfryer · 14 Min.",
+        name: "Airfryer Crispy Tofu & Gemüse",
+        kcal: 510,
+        prot: 40,
+        portions: "1 Portion",
+        ingredients: [
+          "250 g fester Tofu (gewürfelt, gut trockengetupft)",
+          "1 EL Sojasauce, 1 TL Speisestärke, Paprika, Knoblauch",
+          "300 g Wok-Gemüse + 120 g gekochter Reis"
+        ],
+        prep: "Tofu mit Sojasauce & Stärke mischen, bei 200 °C 12–14 Min. knusprig backen (einmal schütteln). Gemüse die letzten 6 Min. dazugeben."
+      },
+      {
+        id: "w2_r4",
+        tag: "MeinHans · 12 Min.",
+        name: "MeinHans Poulet-Curry (Light)",
+        kcal: 560,
+        prot: 54,
+        portions: "3 Portionen (Werte inkl. Reis)",
+        ingredients: [
+          "700 g Pouletbrust gewürfelt",
+          "250 ml Kokosmilch Light + 150 ml Bouillon",
+          "2 EL rote/gelbe Currypaste, 2 Peperoni, 1 Zucchetti",
+          "Beilage: 150 g gekochter Reis pro Portion"
+        ],
+        prep: "Poulet, Currypaste, Kokosmilch & Bouillon in den MeinHans: Dampfdruck Stufe 2 für 8 Min. Abdampfen, Gemüse kurz 3 Min. auf «Anbraten» mitziehen lassen."
+      }
+    ],
+    3: [
+      {
+        id: "w3_r1",
+        tag: "Airfryer · 20 Min.",
+        name: "Airfryer Pouletschenkel & Ofengemüse",
+        kcal: 620,
+        prot: 52,
+        portions: "1 Portion",
+        ingredients: [
+          "250 g Pouletschenkel ohne Haut (oder ausgelöst)",
+          "300 g Blumenkohl & Karotten",
+          "1 TL Öl, Grillgewürz, Zitronensaft"
+        ],
+        prep: "Alles würzen und bei 190 °C für 18–20 Min. garen, nach 10 Min. wenden."
+      },
+      {
+        id: "w3_r2",
+        tag: "MeinHans · 6 Min.",
+        name: "MeinHans Quorn-Bolognese + Pasta",
+        kcal: 590,
+        prot: 46,
+        portions: "3 Portionen (Werte inkl. Pasta)",
+        ingredients: [
+          "500 g Quorn-Gehacktes",
+          "500 g Passata + 100 ml Bouillon + 1 EL Tomatenmark",
+          "1 Zwiebel, 2 Karotten (fein gewürfelt), Knoblauch, Oregano, Basilikum",
+          "Beilage: 70 g (roh) Vollkorn- oder Protein-Pasta pro Portion"
+        ],
+        prep: "Zwiebel & Karotten kurz anbraten, Quorn, Passata, Bouillon & Gewürze dazu. Dampfdruck Stufe 2 für 5–6 Min."
+      },
+      {
+        id: "w3_r3",
+        tag: "Airfryer · 12 Min.",
+        name: "Airfryer Halloumi-Light Bowl",
+        kcal: 560,
+        prot: 42,
+        portions: "1 Portion",
+        ingredients: [
+          "150 g Halloumi Light (in Scheiben/Würfeln)",
+          "150 g Kichererbsen (abgetropft) + 250 g Zucchetti & Cherrytomaten",
+          "1 TL Olivenöl, Za'atar oder Oregano, 2 EL Skyr-Knoblauch-Dip"
+        ],
+        prep: "Halloumi, Kichererbsen & Gemüse bei 195 °C 12 Min. rösten (nach 6 Min. schütteln), mit Skyr-Dip servieren."
+      },
+      {
+        id: "w3_r4",
+        tag: "MeinHans · 25 Min.",
+        name: "MeinHans Rindsgulasch (Mager)",
+        kcal: 550,
+        prot: 56,
+        portions: "3 Portionen (Werte inkl. Kartoffeln)",
+        ingredients: [
+          "700 g mageres Rindsvoressen (Eckstück/Hüfte)",
+          "2 Zwiebeln, 2 Peperoni, 2 EL Paprika edelsüss, 1 EL Tomatenmark",
+          "350 ml Rindsbouillon",
+          "Beilage: 200 g Salzkartoffeln pro Portion"
+        ],
+        prep: "Fleisch & Zwiebeln auf «Anbraten» kurz anrösten, Rest dazu. Dampfdruck Stufe 2 für 25 Min., 10 Min. natürlich ruhen lassen – butterzart."
+      }
+    ],
+    4: [
+      {
+        id: "w4_r1",
+        tag: "Airfryer · 14 Min.",
+        name: "Airfryer Fajita-Poulet",
+        kcal: 570,
+        prot: 54,
+        portions: "1 Portion",
+        ingredients: [
+          "220 g Pouletbrust in Streifen",
+          "2 Peperoni + 1 rote Zwiebel in Streifen",
+          "1 TL Öl, Fajita-Gewürz (Paprika, Kreuzkümmel, Knoblauch)",
+          "1 Vollkorn-Wrap + 2 EL Skyr"
+        ],
+        prep: "Poulet & Gemüse mit Gewürz mischen, bei 195 °C 12–14 Min. garen (nach 7 Min. schütteln). Im Wrap mit Skyr servieren."
+      },
+      {
+        id: "w4_r2",
+        tag: "MeinHans · 10 Min.",
+        name: "MeinHans Kichererbsen-Curry (Vegi)",
+        kcal: 540,
+        prot: 38,
+        portions: "3 Portionen (Werte mit Skyr/Hüttenkäse)",
+        ingredients: [
+          "2 Dosen Kichererbsen (abgetropft) + 200 g rote Linsen",
+          "1 Dose gehackte Tomaten + 400 ml Gemüsebouillon",
+          "200 g Blattspinat (am Schluss unterheben), Zwiebel, Knoblauch, Garam Masala",
+          "Pro Portion: 150 g Hüttenkäse oder Skyr als Protein-Topping"
+        ],
+        prep: "Alles ausser Spinat & Topping in den MeinHans: Dampfdruck Stufe 2 für 8–10 Min. Abdampfen, Spinat einrühren und mit Hüttenkäse toppen."
+      },
+      {
+        id: "w4_r3",
+        tag: "Airfryer · 15 Min.",
+        name: "Airfryer Kabeljau & Kartoffeln",
+        kcal: 510,
+        prot: 50,
+        portions: "1 Portion",
+        ingredients: [
+          "250 g Kabeljau- oder Seelachsfilet",
+          "250 g Kartoffelspalten + 200 g grüne Bohnen/Tomaten",
+          "1 TL Olivenöl, Senf-Zitronen-Kräuter-Marinade"
+        ],
+        prep: "Kartoffeln 8 Min. bei 195 °C vorstarten, dann Fisch & Gemüse dazu und 8–10 Min. bei 185 °C fertig garen."
+      },
+      {
+        id: "w4_r4",
+        tag: "MeinHans · 15 Min.",
+        name: "MeinHans Poulet-Gemüse-Eintopf",
+        kcal: 520,
+        prot: 52,
+        portions: "3 Portionen (Werte pro Portion)",
+        ingredients: [
+          "700 g Pouletbrust gewürfelt",
+          "500 g Kartoffeln gewürfelt + 400 g Karotten, Lauch & Sellerie",
+          "700 ml kräftige Hühnerbouillon, Lorbeer, Petersilie, Pfeffer"
+        ],
+        prep: "Alle Zutaten in den MeinHans, Deckel zu: Dampfdruck Stufe 2 für 12 Min., abdampfen, mit Petersilie abschmecken."
+      }
+    ]
+  };
+
   const PLANS = {
     A: {
       title: "Einheit A: Maschinen- & EGYM-Fokus",
       exercises: [
-        { id: "a1", name: "Aufwärmen (Crosstrainer / Laufband)", sets: "5–8 Min. locker" },
-        { id: "a2", name: "Beinpresse / EGYM Beine", sets: "3 × 8–10 Wdh." },
-        { id: "a3", name: "Brustpresse (Maschine / EGYM)", sets: "3 × 8–10 Wdh." },
-        { id: "a4", name: "Rudern sitzend (Bruststütze)", sets: "3 × 10–12 Wdh." },
-        { id: "a5", name: "Schulterpresse (Maschine)", sets: "3 × 10–12 Wdh." },
-        { id: "a6", name: "Latzug weit", sets: "3 × 10–12 Wdh." },
-        { id: "a7", name: "Pallof Press am Kabelzug (ab Jan.)", sets: "3 × 10 / Seite (ausatmen)" }
+        {
+          id: "a1",
+          name: "Aufwärmen (Crosstrainer / Laufband)",
+          sets: "5–8 Min. locker",
+          cues: [
+            "Lockeres Tempo, bei dem du noch problemlos ganze Sätze sprechen kannst.",
+            "Ziel: Puls leicht anheben und Gelenke/Knie auf Betriebstemperatur bringen.",
+            "Kein Auspowern – Energie fürs Krafttraining sparen."
+          ],
+          ytQuery: "Crosstrainer richtig aufwärmen Technik"
+        },
+        {
+          id: "a2",
+          name: "Beinpresse / EGYM Beine",
+          sets: "3 × 8–10 Wdh.",
+          cues: [
+            "Setup: Füsse schulterbreit mittig auf der Platte, unterer Rücken bleibt fest am Polster.",
+            "Ausführung: Kontrolliert beugen (ca. 90° Knie), beim Hochdrücken Knie nie ganz durchstrecken.",
+            "Atmung: Beim Wegdrücken aktiv ausatmen – keine Pressatmung (schont Nabelbruch-Narbe)."
+          ],
+          ytQuery: "Beinpresse richtige Ausführung Technik"
+        },
+        {
+          id: "a3",
+          name: "Brustpresse (Maschine / EGYM)",
+          sets: "3 × 8–10 Wdh.",
+          cues: [
+            "Setup: Sitzhöhe so einstellen, dass die Griffe auf Höhe der unteren/mittleren Brust sind.",
+            "Ausführung: Schulterblätter leicht nach hinten-unten ins Polster drücken, Ellbogen ca. 45°.",
+            "Atmung: Beim Nach-vorne-Drücken ausatmen, kontrolliert zurückführen."
+          ],
+          ytQuery: "Brustpresse Maschine richtige Ausführung"
+        },
+        {
+          id: "a4",
+          name: "Rudern sitzend (Bruststütze)",
+          sets: "3 × 10–12 Wdh.",
+          cues: [
+            "Setup: Brust fest am Polster anlehnen – das entlastet deinen unteren Rücken und Rumpf.",
+            "Ausführung: Ellbogen eng am Körper nach hinten ziehen, Schulterblätter hinten kurz zusammendrücken.",
+            "Atmung: Beim Heranziehen ausatmen, Schultern nicht zu den Ohren ziehen."
+          ],
+          ytQuery: "Rudern Maschine Bruststütze Ausführung"
+        },
+        {
+          id: "a5",
+          name: "Schulterpresse (Maschine)",
+          sets: "3 × 10–12 Wdh.",
+          cues: [
+            "Setup: Rücken komplett anlehnen, Griffe auf Schulter-/Ohrenhöhe.",
+            "Ausführung: Kontrolliert nach oben drücken, ohne ins Hohlkreuz zu fallen.",
+            "Atmung: Beim Hochdrücken ausatmen, langsam wieder bis auf Ohrenhöhe senken."
+          ],
+          ytQuery: "Schulterpresse Maschine richtige Ausführung"
+        },
+        {
+          id: "a6",
+          name: "Latzug weit",
+          sets: "3 × 10–12 Wdh.",
+          cues: [
+            "Setup: Oberschenkel fest unter dem Polster fixieren, etwas breiter als schulterbreit greifen.",
+            "Ausführung: Brust leicht stolz aufrichten, Stange kontrolliert Richtung oberes Brustbein ziehen.",
+            "Atmung: Beim Runterziehen ausatmen, Arme oben wieder sauber strecken."
+          ],
+          ytQuery: "Latzug weit richtige Ausführung Technik"
+        },
+        {
+          id: "a7",
+          name: "Pallof Press am Kabelzug (ab Jan.)",
+          sets: "3 × 10 / Seite (ausatmen)",
+          cues: [
+            "Setup: Seitlich zum Kabelzug stellen (Griff auf Brusthöhe), leichter Schritt weg für Spannung.",
+            "Ausführung: Griff gerade vor der Brust ausstrecken, 2 Sek. halten – der Rumpf verhindert jede Drehung.",
+            "Atmung: Beim Ausstrecken bewusst ausatmen. Ideal als sicherer Rumpf-Start nach OP."
+          ],
+          ytQuery: "Pallof Press Kabelzug Ausführung Deutsch"
+        }
       ]
     },
     B: {
       title: "Einheit B: Freihantel- & Kabelzug-Fokus",
       exercises: [
-        { id: "b1", name: "Aufwärmen + Mobilisation", sets: "5–8 Min. locker" },
-        { id: "b2", name: "Goblet Squats / Split Squats", sets: "3 × 8–10 Wdh." },
-        { id: "b3", name: "KH-Schrägbankdrücken", sets: "3 × 8–10 Wdh." },
-        { id: "b4", name: "Einarmiges KH-Rudern (Bank)", sets: "3 × 10–12 Wdh." },
-        { id: "b5", name: "Rumänisches Kreuzheben KH (ab Jan.)", sets: "3 × 10 Wdh. (sauber)" },
-        { id: "b6", name: "Face Pulls am Kabelzug", sets: "3 × 12–15 Wdh." },
-        { id: "b7", name: "Supersatz Arme (Bizeps + Trizeps)", sets: "2 × 12 Wdh." },
-        { id: "b8", name: "Dead Bugs (ab Jan.)", sets: "3 × 8 / Seite" }
+        {
+          id: "b1",
+          name: "Aufwärmen + Mobilisation",
+          sets: "5–8 Min. locker",
+          cues: [
+            "5 Min. Crosstrainer/Laufband, danach 2 Min. Armkreisen und Hüftkreisen.",
+            "Vor den ersten Arbeitssätzen 1 leichter Aufwärmsatz mit halbem Gewicht."
+          ],
+          ytQuery: "Warm up Krafttraining Mobilisation"
+        },
+        {
+          id: "b2",
+          name: "Goblet Squats / Split Squats",
+          sets: "3 × 8–10 Wdh.",
+          cues: [
+            "Setup: Kurzhantel hochkant eng vor der Brust halten, Stand etwas breiter als hüftbreit.",
+            "Ausführung: Oberkörper aufrecht, Knie folgen den Zehenspitzen, kontrolliert tief gehen.",
+            "Atmung: Beim Aufstehen ausatmen – sanfte Rumpfspannung ohne Pressatmung."
+          ],
+          ytQuery: "Goblet Squat Kurzhantel richtige Ausführung"
+        },
+        {
+          id: "b3",
+          name: "KH-Schrägbankdrücken",
+          sets: "3 × 8–10 Wdh.",
+          cues: [
+            "Setup: Bank auf ca. 30° einstellen, Füsse stabil am Boden, Schulterblätter zurück.",
+            "Ausführung: Kurzhanteln kontrolliert neben die Brust senken (Ellbogen ca. 45°), sauber hochdrücken.",
+            "Atmung: Beim Hochdrücken ausatmen."
+          ],
+          ytQuery: "Kurzhantel Schrägbankdrücken richtige Ausführung"
+        },
+        {
+          id: "b4",
+          name: "Einarmiges KH-Rudern (Bank)",
+          sets: "3 × 10–12 Wdh.",
+          cues: [
+            "Setup: Mit einer Hand und einem Knie stabil auf der Bank abstützen, Rücken gerade.",
+            "Ausführung: Kurzhantel Richtung Hüfte ziehen (nicht zur Schulter), oben kurz halten.",
+            "Atmung: Beim Hochziehen ausatmen, langsam absenken."
+          ],
+          ytQuery: "Einarmiges Kurzhantel Rudern Bank Ausführung"
+        },
+        {
+          id: "b5",
+          name: "Rumänisches Kreuzheben KH (ab Jan.)",
+          sets: "3 × 10 Wdh. (sauber)",
+          cues: [
+            "Setup: Kurzhanteln eng vor den Oberschenkeln, Knie minimal gebeugt, Rücken absolut gerade.",
+            "Ausführung: Hüfte nach hinten schieben (Dehnung in der Oberschenkelrückseite), nicht rund werden.",
+            "Atmung: Beim Aufrichten ausatmen. Ab Januar mit moderatem Gewicht starten."
+          ],
+          ytQuery: "Rumänisches Kreuzheben Kurzhantel Ausführung"
+        },
+        {
+          id: "b6",
+          name: "Face Pulls am Kabelzug",
+          sets: "3 × 12–15 Wdh.",
+          cues: [
+            "Setup: Seil auf Stirnhöhe einstellen, im Ober-/Neutralgriff greifen, 2 Schritte zurück.",
+            "Ausführung: Seil Richtung Stirn ziehen und dabei die Hände nach aussen öffnen (Doppel-Bizeps-Pose).",
+            "Atmung: Beim Ziehen ausatmen – top Übung für Schultergesundheit & Haltung."
+          ],
+          ytQuery: "Face Pulls Kabelzug richtige Ausführung"
+        },
+        {
+          id: "b7",
+          name: "Supersatz Arme (Bizeps + Trizeps)",
+          sets: "2 × 12 Wdh.",
+          cues: [
+            "Bizeps-Curls (KH oder Kabel): Ellbogen bleiben ruhig seitlich am Körper, kein Schwung.",
+            "Direkt danach Trizepsdrücken am Kabel (Seil): Oberarme fixiert, unten Seil leicht auseinanderziehen.",
+            "Atmung: Bei der Anstrengung ausatmen, 60–90 Sek. Pause nach beiden Übungen."
+          ],
+          ytQuery: "Trizepsdrücken Seil Kabelzug Ausführung"
+        },
+        {
+          id: "b8",
+          name: "Dead Bugs (ab Jan.)",
+          sets: "3 × 8 / Seite",
+          cues: [
+            "Setup: Rückenlage, Arme senkrecht nach oben, Beine im 90°-Winkel angehoben.",
+            "Ausführung: Diagonal rechten Arm und linkes Bein langsam strecken – unterer Rücken bleibt flach am Boden!",
+            "Atmung: Beim Strecken lang und ruhig ausatmen. Sehr sicherer Rumpf-Aufbau."
+          ],
+          ytQuery: "Dead Bug Übung richtige Ausführung Deutsch"
+        }
       ]
     }
   };
@@ -509,6 +1115,17 @@
   function todayKey() {
     return new Date().toISOString().slice(0, 10);
   }
+
+  function getISOWeekNumber(d) {
+    const date = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    const dayNum = date.getUTCDay() || 7;
+    date.setUTCDate(date.getUTCDate() + 4 - dayNum);
+    const yearStart = new Date(Date.UTC(date.getUTCFullYear(), 0, 1));
+    return Math.ceil((((date - yearStart) / 86400000) + 1) / 7);
+  }
+
+  const autoWeek = ((getISOWeekNumber(new Date()) - 1) % 4) + 1;
+  let selectedWeek = autoWeek;
 
   let state = JSON.parse(localStorage.getItem("fitcockpit_v1")) || {
     mealsByDate: {},
@@ -595,6 +1212,86 @@
     showToast("Tageswerte gespeichert");
   }
 
+  function selectWeek(w) {
+    selectedWeek = w;
+    renderPresets();
+  }
+
+  function findRecipeById(id) {
+    const std = STANDARD_RECIPES.find(r => r.id === id);
+    if (std) return std;
+    for (let w = 1; w <= 4; w++) {
+      const found = WEEKLY_RECIPES[w].find(r => r.id === id);
+      if (found) return found;
+    }
+    return null;
+  }
+
+  function openRecipeModal(id) {
+    const r = findRecipeById(id);
+    if (!r) return;
+    document.getElementById("modalTitle").textContent = r.name;
+    document.getElementById("modalMeta").textContent = `${r.kcal} kcal · ${r.prot} g Protein · ${r.portions}`;
+    const ingHtml = r.ingredients.map(i => `<li>${i}</li>`).join("");
+    document.getElementById("modalBody").innerHTML = `
+      <div class="modal-section-title">Zutaten</div>
+      <ul class="modal-list">${ingHtml}</ul>
+      <div class="modal-section-title">Zubereitung</div>
+      <p class="modal-text">${r.prep}</p>
+      <button class="btn-primary" style="margin-top:14px" onclick="addMeal('${r.name.replace(/'/g, "\\'")}', ${r.kcal}, ${r.prot}); closeModal();">Jetzt als gegessen loggen</button>
+    `;
+    document.getElementById("infoModal").classList.add("open");
+  }
+
+  function openExerciseModal(planKey, exId) {
+    const ex = PLANS[planKey].exercises.find(e => e.id === exId);
+    if (!ex) return;
+    document.getElementById("modalTitle").textContent = ex.name;
+    document.getElementById("modalMeta").textContent = ex.sets;
+    const cuesHtml = ex.cues.map(c => `<li>${c}</li>`).join("");
+    const ytUrl = "https://www.youtube.com/results?search_query=" + encodeURIComponent(ex.ytQuery);
+    document.getElementById("modalBody").innerHTML = `
+      <div class="modal-section-title">Technik-Punkte</div>
+      <ul class="modal-list">${cuesHtml}</ul>
+      <a class="yt-link" href="${ytUrl}" target="_blank" rel="noopener">▶ Video-Demo auf YouTube ansehen</a>
+    `;
+    document.getElementById("infoModal").classList.add("open");
+  }
+
+  function closeModal(e) {
+    if (!e || e.target.id === "infoModal") {
+      document.getElementById("infoModal").classList.remove("open");
+    }
+  }
+
+  function renderPresetCard(r) {
+    const safeName = r.name.replace(/'/g, "\\'");
+    return `
+      <div class="preset-card">
+        <button class="preset-main" onclick="addMeal('${safeName}', ${r.kcal}, ${r.prot})">
+          <span class="p-tag">${r.tag}</span>
+          <span class="p-name">${r.name}</span>
+          <span class="p-meta">${r.kcal} kcal · ${r.prot} g P</span>
+        </button>
+        <button class="info-btn" title="Rezept anzeigen" onclick="openRecipeModal('${r.id}')">i</button>
+      </div>
+    `;
+  }
+
+  function renderPresets() {
+    document.getElementById("standardPresets").innerHTML = STANDARD_RECIPES.map(renderPresetCard).join("");
+    document.getElementById("activeWeekLabel").textContent =
+      selectedWeek === autoWeek ? `Woche ${selectedWeek} (Aktuell)` : `Woche ${selectedWeek}`;
+
+    document.getElementById("weekBar").innerHTML = [1, 2, 3, 4].map(w => `
+      <button class="week-btn ${w === selectedWeek ? "active" : ""}" onclick="selectWeek(${w})">
+        W${w}${w === autoWeek ? " ★" : ""}
+      </button>
+    `).join("");
+
+    document.getElementById("weeklyPresets").innerHTML = WEEKLY_RECIPES[selectedWeek].map(renderPresetCard).join("");
+  }
+
   function switchPlan(plan) {
     currentPlan = plan;
     document.getElementById("btnPlanA").classList.toggle("active", plan === "A");
@@ -657,8 +1354,13 @@
       <div class="exercise-row">
         <input type="checkbox" />
         <div class="ex-details">
-          <div class="ex-name">${ex.name}</div>
-          <div class="ex-sets">${ex.sets}</div>
+          <div class="ex-header">
+            <div>
+              <div class="ex-name">${ex.name}</div>
+              <div class="ex-sets">${ex.sets}</div>
+            </div>
+            <button class="ex-info-btn" title="Ausführung & Video" onclick="openExerciseModal('${currentPlan}', '${ex.id}')">i</button>
+          </div>
           <input class="ex-note" type="text" placeholder="Gewicht / Notiz (z. B. 60 kg)" value="${state.exerciseNotes[ex.id] || ""}" onchange="saveNote('${ex.id}', this.value)" />
         </div>
       </div>
@@ -709,6 +1411,7 @@
       </div>
     `).join("");
 
+    renderPresets();
     renderExercises();
   }
 
